@@ -55,6 +55,8 @@ final class PetController: ObservableObject {
     @Published var bodyLean: Double = 0
     @Published var bodyBob: CGFloat = 0
     @Published var tailAngle: Double = 0
+    @Published var clockHour: Double = 0
+    @Published var clockMinute: Double = 0
     @Published var leftPaw = PetController.restLeft
     @Published var rightPaw = PetController.restRight
     @Published var highlightedKey: String?
@@ -191,6 +193,7 @@ final class PetController: ObservableObject {
     }
 
     private func startTimers() {
+        updateClock()
         lastInput = Date()
         lastBlink = Date()
         lastLife = Date()
@@ -444,6 +447,7 @@ final class PetController: ObservableObject {
 
     private func tick() {
         refreshPermissions()
+        updateClock()
         guard !isPaused else { return }
         let now = Date()
 
@@ -662,6 +666,14 @@ final class PetController: ObservableObject {
                 self?.particles.removeAll { $0.id == id }
             }
         }
+    }
+
+    private func updateClock() {
+        let components = Calendar.current.dateComponents([.hour, .minute], from: Date())
+        let minute = Double(components.minute ?? 0) * 6
+        let hour = (Double(components.hour ?? 0) % 12 + Double(components.minute ?? 0) / 60) * 30
+        if clockMinute != minute { clockMinute = minute }
+        if clockHour != hour { clockHour = hour }
     }
 
     private func clamp(_ value: CGFloat, _ lower: CGFloat, _ upper: CGFloat) -> CGFloat {

@@ -37,7 +37,7 @@ struct PetScene: View {
             PlantView()
                 .position(x: 313, y: 226)
 
-            ClockView()
+            ClockView(hour: controller.clockHour, minute: controller.clockMinute)
                 .position(x: 331, y: 98)
 
             MousePropView()
@@ -587,21 +587,10 @@ struct LeafShape: Shape {
 }
 
 struct ClockView: View {
-    var body: some View {
-        TimelineView(.periodic(from: .now, by: 20)) { context in
-            ClockFace(date: context.date)
-        }
-    }
-}
-
-struct ClockFace: View {
-    let date: Date
+    let hour: Double
+    let minute: Double
 
     var body: some View {
-        let components = Calendar.current.dateComponents([.hour, .minute], from: date)
-        let minuteAngle = Double(components.minute ?? 0) * 6
-        let hourAngle = (Double(components.hour ?? 0) % 12 + Double(components.minute ?? 0) / 60) * 30
-
         ZStack {
             Circle()
                 .fill(Color(hex: "#fbf7ef"))
@@ -610,8 +599,8 @@ struct ClockFace: View {
             Circle()
                 .stroke(Color(hex: "#cbbfab"), lineWidth: 1)
                 .frame(width: 26, height: 26)
-            ClockHand(width: 1.4, length: 7, color: Color(hex: "#3b342c"), angle: hourAngle)
-            ClockHand(width: 1, length: 9, color: Color(hex: "#766a5c"), angle: minuteAngle)
+            ClockHand(width: 1.4, length: 7, color: Color(hex: "#3b342c"), angle: hour)
+            ClockHand(width: 1, length: 9, color: Color(hex: "#766a5c"), angle: minute)
             Circle()
                 .fill(Color(hex: "#e7a24b"))
                 .frame(width: 2.5, height: 2.5)

@@ -93,7 +93,7 @@ macOS 的全局键盘/鼠标监听必须授权，否则只能看到小猫，不�
 EthanDockMac/
 ├── Package.swift
 ├── Sources/EthanDock/
-│   ├── main.swift           AppKit 生命周期入口
+│   ├── AppMain.swift          AppKit 生命周期入口
 │   ├── AppDelegate.swift    悬浮窗、设置窗口、菜单栏
 │   ├── PetController.swift  输入监听、状态、计时器
 │   ├── PetView.swift        猫咪、键盘、植物、时钟、粒子
