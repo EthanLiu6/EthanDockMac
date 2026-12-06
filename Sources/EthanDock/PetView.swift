@@ -589,33 +589,48 @@ struct LeafShape: Shape {
 struct ClockView: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 20)) { context in
-            let components = Calendar.current.dateComponents([.hour, .minute], from: context.date)
-            let minute = Double(components.minute ?? 0) * 6
-            let hour = (Double(components.hour ?? 0) % 12 + Double(components.minute ?? 0) / 60) * 30
-
-            ZStack {
-                Circle()
-                    .fill(Color(hex: "#fbf7ef"))
-                    .frame(width: 26, height: 26)
-                    .shadow(color: .black.opacity(0.10), radius: 3, y: 2)
-                Circle()
-                    .stroke(Color(hex: "#cbbfab"), lineWidth: 1)
-                    .frame(width: 26, height: 26)
-                Capsule()
-                    .fill(Color(hex: "#3b342c"))
-                    .frame(width: 1.4, height: 7)
-                    .offset(y: -3.5)
-                    .rotationEffect(.degrees(hour))
-                Capsule()
-                    .fill(Color(hex: "#766a5c"))
-                    .frame(width: 1, height: 9)
-                    .offset(y: -4.5)
-                    .rotationEffect(.degrees(minute))
-                Circle()
-                    .fill(Color(hex: "#e7a24b"))
-                    .frame(width: 2.5, height: 2.5)
-            }
+            ClockFace(date: context.date)
         }
+    }
+}
+
+struct ClockFace: View {
+    let date: Date
+
+    var body: some View {
+        let components = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let minuteAngle = Double(components.minute ?? 0) * 6
+        let hourAngle = (Double(components.hour ?? 0) % 12 + Double(components.minute ?? 0) / 60) * 30
+
+        ZStack {
+            Circle()
+                .fill(Color(hex: "#fbf7ef"))
+                .frame(width: 26, height: 26)
+                .shadow(color: .black.opacity(0.10), radius: 3, y: 2)
+            Circle()
+                .stroke(Color(hex: "#cbbfab"), lineWidth: 1)
+                .frame(width: 26, height: 26)
+            ClockHand(width: 1.4, length: 7, color: Color(hex: "#3b342c"), angle: hourAngle)
+            ClockHand(width: 1, length: 9, color: Color(hex: "#766a5c"), angle: minuteAngle)
+            Circle()
+                .fill(Color(hex: "#e7a24b"))
+                .frame(width: 2.5, height: 2.5)
+        }
+    }
+}
+
+struct ClockHand: View {
+    let width: CGFloat
+    let length: CGFloat
+    let color: Color
+    let angle: Double
+
+    var body: some View {
+        Capsule()
+            .fill(color)
+            .frame(width: width, height: length)
+            .offset(y: -length / 2)
+            .rotationEffect(.degrees(angle))
     }
 }
 
