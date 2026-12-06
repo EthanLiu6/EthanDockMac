@@ -409,7 +409,7 @@ struct TailShape: Shape {
         path.addCurve(
             to: CGPoint(x: rect.maxX - 8, y: rect.minY + 12),
             control1: CGPoint(x: rect.maxX - 4, y: rect.maxY - 6),
-            control2: CGPoint(x: rect.maxX + 2, y: rect.minY + 28)
+            control2: CGPoint(x: rect.maxX - 2, y: rect.minY + 28)
         )
         return path
     }
